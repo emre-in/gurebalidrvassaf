@@ -303,7 +303,7 @@ def parse_post(path: Path) -> dict:
 
 
 def shape_contact(body: str) -> str:
-    """Email on its own line, then the archive note, then the map."""
+    """Email on its own line, then the map."""
     match = re.search(r"<iframe\b([^>]*)>", body, re.I)
     map_html = ""
     if match:
@@ -319,9 +319,6 @@ def shape_contact(body: str) -> str:
         '<p class="contact-email">'
         '<a href="mailto:doktorvassaf@gmail.com">doktorvassaf@gmail.com</a>'
         "</p>"
-        "<p>Bu site, "
-        '<a href="https://gurebalidrvassaf.blogspot.com/">gurebalidrvassaf.blogspot.com</a>'
-        " blogunun arşividir.</p>"
         + map_html
     )
 
@@ -465,6 +462,9 @@ def render_index(posts: list[dict]) -> str:
     lede = (
         "<p class=\"lede\">Bu blog, babam Hasan Orhan İnanlı tarafından hazırlanmıştır. "
         "Babamın vefatından sonra bu görevi ben, oğlu olarak, devraldım.</p>"
+        "<p class=\"lede\">Bu site, "
+        '<a href="https://gurebalidrvassaf.blogspot.com/">gurebalidrvassaf.blogspot.com</a>'
+        " blogunun arşividir.</p>"
     )
     chunks = [lede]
     year = None
