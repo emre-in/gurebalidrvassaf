@@ -376,7 +376,9 @@ def post_item(from_file: str, post: dict) -> str:
         )
     return (
         "<li>"
+        f"<a class=\"post-date\" href=\"{escape(href)}\">"
         f"<time datetime=\"{escape(post['iso'])}\">{escape(list_date(post))}</time>"
+        "</a>"
         f"<a class=\"post-link\" href=\"{escape(href)}\">{escape(post['title'])}</a>"
         f"{count_html}"
         "</li>"

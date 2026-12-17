@@ -128,6 +128,14 @@ a:hover { text-decoration-thickness: 2px; }
   font-variant-numeric: tabular-nums;
 }
 
+.post-list .post-date {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-list .post-date:hover,
+.post-list .post-date:hover time { color: var(--accent); }
+
 .post-list .post-link {
   color: var(--ink);
   text-decoration: none;
@@ -281,7 +289,7 @@ article h1 {
     grid-template-columns: 1fr auto;
     row-gap: 0.1rem;
   }
-  .post-list time { grid-column: 1; grid-row: 1; }
+  .post-list .post-date { grid-column: 1; grid-row: 1; }
   .post-list .comment-count { grid-column: 2; grid-row: 1; }
   .post-list .post-link { grid-column: 1 / -1; grid-row: 2; }
 }
