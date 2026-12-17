@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayfa bulunamadı · Gurebalı Dr. Vassaf</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+<div>
+<p class="site-kicker">İnanlı Ailesi</p>
+<p class="site-title">Gurebalı Dr. Vassaf</p>
+</div>
+</header>
+<main>
+<h1>Bu sayfa yok</h1>
+<p>Aradığınız yazı bu adreste durmuyor.</p>
+<p><a id="home" href="index.html">Yazılara dön</a></p>
+</main>
+</div>
+<script>
+(function () {
+  var parts = location.pathname.split("/").filter(Boolean);
+  if (parts.length && parts[parts.length - 1].indexOf(".") !== -1) parts.pop();
+  var ups = parts.map(function () { return ".."; }).join("/");
+  document.getElementById("home").href = (ups ? ups + "/" : "") + "index.html";
+})();
+</script>
+</body>
+</html>
