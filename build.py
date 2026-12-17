@@ -277,10 +277,13 @@ def parse_post(path: Path) -> dict:
     body = remove_div(body, "contact-form-widget")
     body = loosen_images(body)
     body = rewrite_blogspot(body, rel)
-    body = body.replace(
-        "doktorvassaf@gmail.com",
-        '<a href="mailto:doktorvassaf@gmail.com">doktorvassaf@gmail.com</a>',
-    )
+    if rel == "p/ile.html":
+        body = shape_contact(body)
+    else:
+        body = body.replace(
+            "doktorvassaf@gmail.com",
+            '<a href="mailto:doktorvassaf@gmail.com">doktorvassaf@gmail.com</a>',
+        )
     if not title:
         title = infer_title(body, path.stem)
     if rel == "p/hakkimiyda.html":
@@ -299,11 +302,67 @@ def parse_post(path: Path) -> dict:
     }
 
 
+def shape_contact(body: str) -> str:
+    """Email on its own line, then the archive note, then the map."""
+    match = re.search(r"<iframe\b([^>]*)>", body, re.I)
+    map_html = ""
+    if match:
+        src = re.search(r"""src\s*=\s*(['"])(.*?)\1""", match.group(1), re.I)
+        if src:
+            map_html = (
+                '<iframe class="contact-map" src="'
+                + src.group(2)
+                + '" title="Bezmiâlem Vakıf Üniversitesi Tıp Fakültesi Hastanesi" '
+                'loading="lazy" allowfullscreen></iframe>'
+            )
+    return (
+        '<p class="contact-email">'
+        '<a href="mailto:doktorvassaf@gmail.com">doktorvassaf@gmail.com</a>'
+        "</p>"
+        "<p>Bu site, "
+        '<a href="https://gurebalidrvassaf.blogspot.com/">gurebalidrvassaf.blogspot.com</a>'
+        " blogunun arşividir.</p>"
+        + map_html
+    )
+
+
 def date_label(post: dict) -> str:
     label = post["date_text"]
     if post["clock"] and post["clock"] not in label:
         label = f"{label} · {post['clock']}" if label else post["clock"]
     return label
+
+
+def list_date(post: dict) -> str:
+    """Day and month for a contents row. The year is the section heading."""
+    iso = post.get("iso") or ""
+    if len(iso) >= 10 and iso[4] == "-" and iso[7] == "-":
+        try:
+            month = int(iso[5:7])
+            day = int(iso[8:10])
+        except ValueError:
+            return post["date_text"]
+        if month in MONTHS_TR:
+            return f"{day} {MONTHS_TR[month]}"
+    return post["date_text"]
+
+
+def post_item(from_file: str, post: dict) -> str:
+    href = rel_url(from_file, post["path"])
+    count = len(post.get("comments") or [])
+    count_html = ""
+    if count:
+        label = "1 yorum" if count == 1 else f"{count} yorum"
+        count_html = (
+            f'<a class="comment-count" href="{escape(href)}#yorumlar">{escape(label)}</a>'
+        )
+    return (
+        "<li>"
+        f"<time datetime=\"{escape(post['iso'])}\">{escape(list_date(post))}</time>"
+        f"<a class=\"post-link\" href=\"{escape(href)}\">{escape(post['title'])}</a>"
+        f"{count_html}"
+        "</li>"
+    )
 
 
 def shell(from_file: str, title: str, main: str, current: str) -> str:
@@ -354,20 +413,23 @@ def render_post(post: dict, newer: dict | None, older: dict | None, comments: li
     if when:
         dt = f' datetime="{escape(post["iso"])}"' if post["iso"] else ""
         time_html = f"<p class=\"meta\"><time{dt}>{escape(when)}</time></p>"
-    pager = ['<p class="pager">']
-    if older:
-        pager.append(
-            f'<a href="{rel_url(post["path"], older["path"])}">← Daha eski<br>{escape(older["title"])}</a>'
-        )
-    else:
-        pager.append("<span></span>")
-    if newer:
-        pager.append(
-            f'<a href="{rel_url(post["path"], newer["path"])}">Daha yeni →<br>{escape(newer["title"])}</a>'
-        )
-    else:
-        pager.append("<span></span>")
-    pager.append("</p>")
+    pager_html = ""
+    if older or newer:
+        pager = ['<p class="pager">']
+        if older:
+            pager.append(
+                f'<a href="{rel_url(post["path"], older["path"])}">← Daha eski<br>{escape(older["title"])}</a>'
+            )
+        else:
+            pager.append("<span></span>")
+        if newer:
+            pager.append(
+                f'<a href="{rel_url(post["path"], newer["path"])}">Daha yeni →<br>{escape(newer["title"])}</a>'
+            )
+        else:
+            pager.append("<span></span>")
+        pager.append("</p>")
+        pager_html = "".join(pager)
     comment_html = ""
     if comments:
         blocks = []
@@ -392,7 +454,7 @@ def render_post(post: dict, newer: dict | None, older: dict | None, comments: li
         "<article>"
         f"{time_html}<h1>{escape(post['title'])}</h1>"
         f"<div class=\"post-body\">{post['body']}</div>"
-        f"{comment_html}{''.join(pager)}</article>"
+        f"{comment_html}{pager_html}</article>"
     )
     page_title = f"{post['title']} · {SITE_TITLE}"
     current = {"p/hakkimiyda.html": "about", "p/ile.html": "contact"}.get(post["path"], "")
@@ -414,35 +476,14 @@ def render_index(posts: list[dict]) -> str:
             year = post_year
             chunks.append(f'<h2 class="year">{escape(post_year)}</h2>')
             chunks.append('<ol class="post-list">')
-        when = escape(date_label(post))
-        count = len(post.get("comments") or [])
-        count_html = ""
-        if count:
-            label = "1 yorum" if count == 1 else f"{count} yorum"
-            count_html = (
-                f'<a class="comment-count" href="{escape(post["path"])}#yorumlar">{escape(label)}</a>'
-            )
-        chunks.append(
-            "<li>"
-            f"<time datetime=\"{escape(post['iso'])}\">{when}</time>"
-            f"<a href=\"{escape(post['path'])}\">{escape(post['title'])}</a>"
-            f"{count_html}"
-            "</li>"
-        )
+        chunks.append(post_item("index.html", post))
     if year is not None:
         chunks.append("</ol>")
     return shell("index.html", SITE_TITLE, "\n".join(chunks), "home")
 
 
 def render_archive(path: str, posts: list[dict], heading: str = "Yazılar") -> str:
-    items = []
-    for post in posts:
-        items.append(
-            "<li>"
-            f"<time datetime=\"{escape(post['iso'])}\">{escape(date_label(post))}</time>"
-            f"<a href=\"{rel_url(path, post['path'])}\">{escape(post['title'])}</a>"
-            "</li>"
-        )
+    items = [post_item(path, post) for post in posts]
     main = (
         f"<h1>{escape(heading)}</h1>"
         '<ol class="post-list">'
