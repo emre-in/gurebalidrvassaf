@@ -216,30 +216,51 @@ def load_comments(post_id: str) -> list[dict]:
         content = ""
         author = "Adsız"
         display = ""
+        cid = ""
+        parent = ""
         for child in entry.iter():
             name = local_name(child.tag)
             if name == "published" and not published and child.text:
                 published = child.text
+            elif name == "id" and not cid and child.text:
+                cid = child.text.rsplit("-", 1)[-1]
             elif name == "content" and not content:
                 content = inner_xml(child).strip()
             elif name == "name" and child.text and author == "Adsız":
                 author = child.text.strip()
             elif name == "extendedProperty" and child.attrib.get("name") == "blogger.displayTime":
                 display = child.attrib.get("value", "")
+            elif name == "link" and child.attrib.get("rel") == "related" and not parent:
+                parent = child.attrib.get("href", "").rstrip("/").rsplit("/", 1)[-1]
         if author == "Anonymous":
             author = "Adsız"
         if not content:
             continue
         comments.append(
             {
+                "id": cid,
+                "parent": parent,
                 "published": published,
                 "display": display or published,
                 "author": author,
                 "html": content,
+                "replies": [],
             }
         )
     comments.sort(key=lambda c: c["published"])
-    return comments
+    by_id = {c["id"]: c for c in comments if c["id"]}
+    roots = []
+    for comment in comments:
+        parent = by_id.get(comment["parent"])
+        if parent and parent is not comment:
+            parent["replies"].append(comment)
+        else:
+            roots.append(comment)
+    return roots
+
+
+def count_comments(comments: list[dict]) -> int:
+    return sum(1 + count_comments(comment["replies"]) for comment in comments)
 
 
 def parse_post(path: Path) -> dict:
@@ -346,7 +367,7 @@ def list_date(post: dict) -> str:
 
 def post_item(from_file: str, post: dict) -> str:
     href = rel_url(from_file, post["path"])
-    count = len(post.get("comments") or [])
+    count = count_comments(post.get("comments") or [])
     count_html = ""
     if count:
         label = "1 yorum" if count == 1 else f"{count} yorum"
@@ -429,17 +450,20 @@ def render_post(post: dict, newer: dict | None, older: dict | None, comments: li
         pager_html = "".join(pager)
     comment_html = ""
     if comments:
-        blocks = []
-        for comment in comments:
+        def comment_block(comment: dict) -> str:
             body = rewrite_blogspot(comment["html"], post["path"])
-            blocks.append(
+            replies = "".join(comment_block(reply) for reply in comment["replies"])
+            return (
                 "<article class=\"comment\">"
                 f"<p class=\"who\">{escape(comment['author'])}</p>"
                 f"<time datetime=\"{escape(comment['published'])}\">{escape(comment['display'])}</time>"
                 f"<div class=\"comment-content\">{body}</div>"
+                f"{replies}"
                 "</article>"
             )
-        count = len(comments)
+
+        blocks = [comment_block(comment) for comment in comments]
+        count = count_comments(comments)
         label = "1 yorum" if count == 1 else f"{count} yorum"
         comment_html = (
             f'<section class="comments" id="yorumlar"><h2>Yorumlar</h2>'

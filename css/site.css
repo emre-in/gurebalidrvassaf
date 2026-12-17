@@ -238,6 +238,12 @@ article h1 {
   margin: 1.25rem 0 1.5rem;
 }
 
+.comment .comment {
+  margin: 0.85rem 0 0.2rem 0.15rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+
 .comment .who {
   margin: 0;
   font-weight: 600;
