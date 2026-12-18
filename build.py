@@ -1073,6 +1073,62 @@ def render_family_tree() -> str:
     .setAncestryDepth(4)
     .setProgenyDepth(3)
     .setSingleParentEmptyCard(false);
+  function sizeChart() {{
+    var box = document.getElementById("family-chart");
+    var canvas = document.getElementById("f3Canvas");
+    if (!canvas) return;
+    var svg = canvas.querySelector("svg.main_svg");
+    var html = document.getElementById("htmlSvg");
+    var w = box.clientWidth;
+    var h = box.clientHeight;
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    if (svg) {{
+      svg.setAttribute("width", w);
+      svg.setAttribute("height", h);
+      var rect = svg.querySelector("rect");
+      if (rect) {{
+        rect.setAttribute("width", w);
+        rect.setAttribute("height", h);
+      }}
+    }}
+    if (html) {{
+      html.style.width = w + "px";
+      html.style.height = h + "px";
+    }}
+  }}
+  function fillChart() {{
+    sizeChart();
+    var box = document.getElementById("family-chart");
+    var canvas = document.getElementById("f3Canvas");
+    var nodes = box.querySelectorAll(".card_cont");
+    if (!canvas || !canvas.__zoomObj || !nodes.length) return;
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    nodes.forEach(function (node) {{
+      var match = /translate\\(\\s*([-\\d.]+)px,\\s*([-\\d.]+)px\\)/.exec(node.style.transform);
+      if (!match) return;
+      var card = node.querySelector(".card");
+      var w = card ? card.offsetWidth : 200;
+      var h = card ? card.offsetHeight : 64;
+      var x = parseFloat(match[1]);
+      var y = parseFloat(match[2]);
+      minX = Math.min(minX, x - w / 2);
+      minY = Math.min(minY, y - h / 2);
+      maxX = Math.max(maxX, x + w / 2);
+      maxY = Math.max(maxY, y + h / 2);
+    }});
+    var treeW = maxX - minX;
+    var treeH = maxY - minY;
+    if (!(treeW > 0 && treeH > 0)) return;
+    var pad = 28;
+    var k = (box.clientWidth - pad * 2) / treeW;
+    box.style.height = (treeH * k + pad * 2) + "px";
+    sizeChart();
+    var tx = pad / k - minX;
+    var ty = (box.clientHeight - treeH * k) / 2 / k - minY;
+    d3.select(canvas).call(canvas.__zoomObj.transform, d3.zoomIdentity.scale(k).translate(tx, ty));
+  }}
+  chart.setAfterUpdate(function () {{ requestAnimationFrame(fillChart); }});
   chart.setCardHtml()
     .setStyle("rect")
     .setCardDim({{width: 200, height: 64, text_x: 12, text_y: 24}})
@@ -1091,6 +1147,7 @@ def render_family_tree() -> str:
     }});
   chart.updateMainId("hurrem");
   chart.updateTree({{initial: true}});
+  window.addEventListener("resize", function () {{ requestAnimationFrame(fillChart); }});
 }})();
 </script>
 """

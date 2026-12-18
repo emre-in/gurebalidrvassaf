@@ -356,13 +356,47 @@ article h1 {
   stroke-width: 0.8;
 }
 
+body:has(#family-chart) .wrap {
+  max-width: none;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 0.8rem 0.5rem;
+}
+
+body:has(#family-chart) .site-header {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+body:has(#family-chart) main,
+body:has(#family-chart) article {
+  min-width: 0;
+}
+
+body:has(#family-chart) article h1 {
+  margin-bottom: 0.35rem;
+}
+
+body:has(#family-chart) .lede {
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+}
+
+body:has(#family-chart) .site-footer {
+  margin-top: 0.5rem;
+  padding-top: 0.4rem;
+}
+
 #family-chart.f3 {
   --background-color: #fff;
   --text-color: var(--ink);
   --female-color: #c4a4a0;
   --male-color: #8d9aa3;
   --genderless-color: #d9d0c4;
-  height: min(70vh, 48rem);
+  width: 100%;
+  height: calc(100dvh - 13rem);
+  min-height: 22rem;
   border: 1px solid var(--line);
   background: #fff;
   font-family: inherit;
