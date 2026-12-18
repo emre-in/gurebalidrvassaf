@@ -30,6 +30,8 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 1.5rem 1.25rem 4rem;
 }
 
+.wrap-wide { max-width: 90rem; }
+
 .site-header {
   display: flex;
   gap: 1rem;
@@ -68,9 +70,14 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: 1.15;
 }
 
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+}
+
 .site-nav a {
   color: var(--accent);
-  margin-right: 1rem;
   text-decoration: none;
   font-size: 1rem;
 }
@@ -280,6 +287,98 @@ article h1 {
   font-size: 0.95rem;
 }
 
+.tree-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 0.75rem;
+}
+
+.tree-tools button {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.15rem 0.75rem;
+  cursor: pointer;
+}
+
+.tree-tools button:hover { color: var(--accent); }
+
+.tree-level {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tree-view {
+  overflow: auto;
+  height: min(70vh, 48rem);
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: grab;
+  touch-action: none;
+}
+
+.tree-view.is-dragging { cursor: grabbing; }
+
+.tree-stage {
+  position: relative;
+  display: block;
+}
+
+.tree-view img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  background: #fff;
+  user-select: none;
+}
+
+.tree-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tree-links a { cursor: pointer; }
+
+.tree-links rect { fill: transparent; }
+
+.tree-links a:hover rect,
+.tree-links a:focus rect {
+  fill: rgba(138, 62, 29, 0.16);
+  stroke: var(--accent);
+  stroke-width: 0.8;
+}
+
+#family-chart.f3 {
+  --background-color: #fff;
+  --text-color: var(--ink);
+  --female-color: #c4a4a0;
+  --male-color: #8d9aa3;
+  --genderless-color: #d9d0c4;
+  height: min(70vh, 48rem);
+  border: 1px solid var(--line);
+  background: #fff;
+  font-family: inherit;
+}
+
+#family-chart.f3 .card_add,
+#family-chart.f3 .card_add_relative,
+#family-chart.f3 .card_edit {
+  display: none;
+}
+
+#family-chart.f3 .link,
+#family-chart.f3 path.link {
+  stroke: var(--ink);
+}
+
 @media (max-width: 520px) {
   body { font-size: 1.05rem; }
   .site-title { font-size: 1.4rem; }
@@ -292,4 +391,5 @@ article h1 {
   .post-list .post-date { grid-column: 1; grid-row: 1; }
   .post-list .comment-count { grid-column: 2; grid-row: 1; }
   .post-list .post-link { grid-column: 1 / -1; grid-row: 2; }
+  .tree-view { height: 70vh; }
 }

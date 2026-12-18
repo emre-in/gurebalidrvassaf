@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soy ağacı · Gurebalı Dr. Vassaf</title>
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Gurebalı Dr. Vassaf" href="../feeds/posts/default">
+</head>
+<body>
+<div class="wrap wrap-wide">
+<header class="site-header">
+<img class="portrait" src="../media/portrait.png" alt="Doktor Abdullah Vassaf İnanlı">
+<div>
+<p class="site-kicker">İnanlı Ailesi</p>
+<a class="site-title" href="../index.html">Gurebalı Dr. Vassaf</a>
+<nav class="site-nav">
+<a href="../index.html">Yazılar</a>
+<a href="soyagaci.html" aria-current="page">Soy ağacı</a>
+<a href="hakkimiyda.html">Hakkımda</a>
+<a href="ile.html">İletişim</a>
+</nav>
+</div>
+</header>
+<main>
+<article>
+<link rel="stylesheet" href="../vendor/family-chart/family-chart.css">
+<h1>Soy ağacı</h1>
+<p class="lede">Ağaçta gezinmek için sürükleyin ve tekerleği kullanın. Bir isme tıklayınca o kişi ortaya gelir. Hürrem, Mehmet, Orhan ve Abdullah kendi yazılarına gider.</p>
+<div id="family-chart" class="f3"></div>
+<script src="../vendor/family-chart/d3.min.js"></script>
+<script src="../vendor/family-chart/family-chart.min.js"></script>
+<script>
+(function () {
+  var data = [{"id": "ahmet-k", "data": {"name": "Ahmet", "gender": "M", "note": "Karaosmanağa"}, "rels": {"parents": [], "spouses": [], "children": ["huseyin"]}}, {"id": "huseyin", "data": {"name": "Hüseyin", "gender": "M", "note": "Dava Vekili, Adapazarı"}, "rels": {"parents": ["ahmet-k"], "spouses": ["havva"], "children": ["huriye", "saziye", "mehmet-tuccar", "munevver"]}}, {"id": "havva", "data": {"name": "Havva", "gender": "F", "note": "1860 Rus-Türk harbi sonrası geliyor"}, "rels": {"parents": [], "spouses": ["huseyin"], "children": ["huriye", "saziye", "mehmet-tuccar", "munevver"]}}, {"id": "huriye", "data": {"name": "Huriye", "gender": "F"}, "rels": {"parents": ["huseyin", "havva"], "spouses": [], "children": ["nimet-h", "murruvet", "saide", "rasih"]}}, {"id": "saziye", "data": {"name": "Şaziye", "gender": "F"}, "rels": {"parents": ["huseyin", "havva"], "spouses": [], "children": ["hicri"]}}, {"id": "mehmet-tuccar", "data": {"name": "Mehmet", "gender": "M", "note": "Tüccar"}, "rels": {"parents": ["huseyin", "havva"], "spouses": [], "children": ["hikmet"]}}, {"id": "nimet-h", "data": {"name": "Nimet", "gender": "F"}, "rels": {"parents": ["huriye"], "spouses": [], "children": ["sevinc"]}}, {"id": "murruvet", "data": {"name": "Mürrüvet", "gender": "F", "note": "TC ilk kadın savcısı"}, "rels": {"parents": ["huriye"], "spouses": [], "children": ["isil"]}}, {"id": "saide", "data": {"name": "Saide", "gender": "F"}, "rels": {"parents": ["huriye"], "spouses": [], "children": ["aysel"]}}, {"id": "rasih", "data": {"name": "Rasih", "gender": "M"}, "rels": {"parents": ["huriye"], "spouses": [], "children": []}}, {"id": "sevinc", "data": {"name": "Sevinç", "gender": "F"}, "rels": {"parents": ["nimet-h"], "spouses": [], "children": ["mehmet-s"]}}, {"id": "isil", "data": {"name": "Işıl", "gender": "F"}, "rels": {"parents": ["murruvet"], "spouses": [], "children": ["suha"]}}, {"id": "aysel", "data": {"name": "Aysel", "gender": "F"}, "rels": {"parents": ["saide"], "spouses": [], "children": ["esvet", "ensar", "ruveyda"]}}, {"id": "mehmet-s", "data": {"name": "Mehmet", "gender": "M"}, "rels": {"parents": ["sevinc"], "spouses": [], "children": []}}, {"id": "suha", "data": {"name": "Suha", "gender": "M"}, "rels": {"parents": ["isil"], "spouses": [], "children": []}}, {"id": "esvet", "data": {"name": "Esvet", "gender": "M"}, "rels": {"parents": ["aysel"], "spouses": [], "children": []}}, {"id": "ensar", "data": {"name": "Ensar", "gender": "M"}, "rels": {"parents": ["aysel"], "spouses": [], "children": []}}, {"id": "ruveyda", "data": {"name": "Rüveyda", "gender": "F"}, "rels": {"parents": ["aysel"], "spouses": [], "children": ["ada", "defne"]}}, {"id": "ada", "data": {"name": "Ada", "gender": "F"}, "rels": {"parents": ["ruveyda"], "spouses": [], "children": []}}, {"id": "defne", "data": {"name": "Defne", "gender": "F"}, "rels": {"parents": ["ruveyda"], "spouses": [], "children": []}}, {"id": "hicri", "data": {"name": "Hicri", "gender": "M"}, "rels": {"parents": ["saziye"], "spouses": [], "children": ["betul"]}}, {"id": "betul", "data": {"name": "Betül/Şehrazat", "gender": "F"}, "rels": {"parents": ["hicri"], "spouses": [], "children": ["arda-w", "ali-x"]}}, {"id": "arda-w", "data": {"name": "Arda", "gender": "M"}, "rels": {"parents": ["betul"], "spouses": [], "children": []}}, {"id": "ali-x", "data": {"name": "Ali", "gender": "M"}, "rels": {"parents": ["betul"], "spouses": [], "children": []}}, {"id": "hikmet", "data": {"name": "Hikmet", "gender": "M"}, "rels": {"parents": ["mehmet-tuccar"], "spouses": [], "children": ["unal", "sevil"]}}, {"id": "unal", "data": {"name": "Ünal", "gender": "M"}, "rels": {"parents": ["hikmet"], "spouses": [], "children": ["inci"]}}, {"id": "sevil", "data": {"name": "Sevil", "gender": "F"}, "rels": {"parents": ["hikmet"], "spouses": [], "children": ["didem", "cem"]}}, {"id": "inci", "data": {"name": "İnci/Neslihan", "gender": "F"}, "rels": {"parents": ["unal"], "spouses": [], "children": ["denizhan"]}}, {"id": "denizhan", "data": {"name": "Denizhan", "gender": "M"}, "rels": {"parents": ["inci"], "spouses": [], "children": []}}, {"id": "didem", "data": {"name": "Didem", "gender": "F"}, "rels": {"parents": ["sevil"], "spouses": [], "children": ["berin", "asya"]}}, {"id": "cem", "data": {"name": "Cem", "gender": "M"}, "rels": {"parents": ["sevil"], "spouses": [], "children": []}}, {"id": "berin", "data": {"name": "Berin", "gender": "F"}, "rels": {"parents": ["didem"], "spouses": [], "children": []}}, {"id": "asya", "data": {"name": "Asya", "gender": "F"}, "rels": {"parents": ["didem"], "spouses": [], "children": []}}, {"id": "selahattin", "data": {"name": "Selahattin", "gender": "M"}, "rels": {"parents": [], "spouses": ["faika"], "children": ["ahmet-siddik", "samiye", "cemil"]}}, {"id": "faika", "data": {"name": "Faika", "gender": "F", "note": "glokomdan kör olmuş"}, "rels": {"parents": [], "spouses": ["selahattin"], "children": ["ahmet-siddik", "samiye", "cemil"]}}, {"id": "ahmet-siddik", "data": {"name": "Ahmet Sıddık", "gender": "M", "note": "Albay"}, "rels": {"parents": ["selahattin", "faika"], "spouses": [], "children": ["alyanak"]}}, {"id": "samiye", "data": {"name": "Samiye", "gender": "F"}, "rels": {"parents": ["selahattin", "faika"], "spouses": ["abdullah"], "children": ["semiha", "behice", "hurrem", "haldun", "atifet"]}}, {"id": "cemil", "data": {"name": "Cemil", "gender": "M"}, "rels": {"parents": ["selahattin", "faika"], "spouses": ["munevver"], "children": ["feyyaz", "fusun", "semih"]}}, {"id": "munevver", "data": {"name": "Münevver", "gender": "F"}, "rels": {"parents": ["huseyin", "havva"], "spouses": ["cemil"], "children": ["feyyaz", "fusun", "semih"]}}, {"id": "alyanak", "data": {"name": "Alyanak Ahmet", "gender": "M"}, "rels": {"parents": ["ahmet-siddik"], "spouses": [], "children": ["nimet-a", "mutahar", "nebahat"]}}, {"id": "nimet-a", "data": {"name": "Nimet", "gender": "F"}, "rels": {"parents": ["alyanak"], "spouses": [], "children": ["kaya", "omer"]}}, {"id": "mutahar", "data": {"name": "Mutahar", "gender": "F"}, "rels": {"parents": ["alyanak"], "spouses": [], "children": ["ahmet-b"]}}, {"id": "nebahat", "data": {"name": "Nebahat", "gender": "F"}, "rels": {"parents": ["alyanak"], "spouses": [], "children": ["nevin", "necil", "nebil"]}}, {"id": "kaya", "data": {"name": "Kaya", "gender": "M"}, "rels": {"parents": ["nimet-a"], "spouses": [], "children": []}}, {"id": "omer", "data": {"name": "Ömer", "gender": "M"}, "rels": {"parents": ["nimet-a"], "spouses": [], "children": []}}, {"id": "ahmet-b", "data": {"name": "Ahmet", "gender": "M"}, "rels": {"parents": ["mutahar"], "spouses": [], "children": []}}, {"id": "nevin", "data": {"name": "Nevin", "gender": "F"}, "rels": {"parents": ["nebahat"], "spouses": [], "children": []}}, {"id": "necil", "data": {"name": "Necil", "gender": "M"}, "rels": {"parents": ["nebahat"], "spouses": [], "children": []}}, {"id": "nebil", "data": {"name": "Nebil", "gender": "M"}, "rels": {"parents": ["nebahat"], "spouses": [], "children": []}}, {"id": "ahmed-hurrem", "data": {"name": "Ahmed Hurrem", "gender": "M", "note": "Farsça öğretmeni"}, "rels": {"parents": [], "spouses": [], "children": ["abdullah"]}}, {"id": "abdullah", "data": {"name": "Abdullah Vassaf", "gender": "M", "href": "../2016/08/doktor-abdullah-vassaf.html"}, "rels": {"parents": ["ahmed-hurrem"], "spouses": ["samiye"], "children": ["semiha", "behice", "hurrem", "haldun", "atifet"]}}, {"id": "semiha", "data": {"name": "Semiha", "gender": "F"}, "rels": {"parents": ["samiye", "abdullah"], "spouses": [], "children": ["rezzan"]}}, {"id": "behice", "data": {"name": "Behice", "gender": "F", "note": "eşi İbrahim, Rusçuk doğumlu"}, "rels": {"parents": ["samiye", "abdullah"], "spouses": [], "children": ["tarik", "fahir"]}}, {"id": "hurrem", "data": {"name": "Hürrem", "gender": "M", "href": "../2021/12/huseyinhurrem-inanl-ddy-genel-idare-bas.html"}, "rels": {"parents": ["samiye", "abdullah"], "spouses": [], "children": ["mehmet", "orhan"]}}, {"id": "haldun", "data": {"name": "Haldun", "gender": "M"}, "rels": {"parents": ["samiye", "abdullah"], "spouses": [], "children": ["guney"]}}, {"id": "atifet", "data": {"name": "Atıfet", "gender": "F"}, "rels": {"parents": ["samiye", "abdullah"], "spouses": [], "children": []}}, {"id": "rezzan", "data": {"name": "Rezzan", "gender": "F"}, "rels": {"parents": ["semiha"], "spouses": [], "children": ["ali-r"]}}, {"id": "tarik", "data": {"name": "Tarık", "gender": "M"}, "rels": {"parents": ["behice"], "spouses": [], "children": ["ibrahim"]}}, {"id": "fahir", "data": {"name": "Fahir", "gender": "M"}, "rels": {"parents": ["behice"], "spouses": [], "children": ["ayhan", "ilhan"]}}, {"id": "ali-r", "data": {"name": "Ali", "gender": "M"}, "rels": {"parents": ["rezzan"], "spouses": [], "children": []}}, {"id": "ibrahim", "data": {"name": "İbrahim", "gender": "M"}, "rels": {"parents": ["tarik"], "spouses": [], "children": []}}, {"id": "ayhan", "data": {"name": "Ayhan", "gender": "M"}, "rels": {"parents": ["fahir"], "spouses": [], "children": []}}, {"id": "ilhan", "data": {"name": "İlhan", "gender": "M"}, "rels": {"parents": ["fahir"], "spouses": [], "children": []}}, {"id": "mehmet", "data": {"name": "Mehmet", "gender": "M", "href": "../2020/05/mehmetfazl-inanl-ogr.html"}, "rels": {"parents": ["hurrem"], "spouses": [], "children": []}}, {"id": "orhan", "data": {"name": "Orhan", "gender": "M", "href": "../2026/09/hasan-orhan-inanl.html"}, "rels": {"parents": ["hurrem"], "spouses": [], "children": ["emre"]}}, {"id": "guney", "data": {"name": "Güney", "gender": "F"}, "rels": {"parents": ["haldun"], "spouses": [], "children": ["dogu", "tibet"]}}, {"id": "emre", "data": {"name": "Emre", "gender": "M"}, "rels": {"parents": ["orhan"], "spouses": [], "children": ["emily", "ryan", "eric"]}}, {"id": "emily", "data": {"name": "Emily", "gender": "F"}, "rels": {"parents": ["emre"], "spouses": [], "children": []}}, {"id": "ryan", "data": {"name": "Ryan", "gender": "M"}, "rels": {"parents": ["emre"], "spouses": [], "children": []}}, {"id": "eric", "data": {"name": "Eric", "gender": "M"}, "rels": {"parents": ["emre"], "spouses": [], "children": []}}, {"id": "dogu", "data": {"name": "Doğu", "gender": "M"}, "rels": {"parents": ["guney"], "spouses": [], "children": []}}, {"id": "tibet", "data": {"name": "Tibet", "gender": "M"}, "rels": {"parents": ["guney"], "spouses": [], "children": []}}, {"id": "feyyaz", "data": {"name": "Feyyaz", "gender": "M"}, "rels": {"parents": ["cemil", "munevver"], "spouses": [], "children": []}}, {"id": "fusun", "data": {"name": "Füsun", "gender": "F"}, "rels": {"parents": ["cemil", "munevver"], "spouses": [], "children": ["tansu"]}}, {"id": "semih", "data": {"name": "Semih", "gender": "M"}, "rels": {"parents": ["cemil", "munevver"], "spouses": [], "children": ["meltem"]}}, {"id": "tansu", "data": {"name": "Tansu", "gender": "F"}, "rels": {"parents": ["fusun"], "spouses": [], "children": ["berk"]}}, {"id": "meltem", "data": {"name": "Meltem", "gender": "F"}, "rels": {"parents": ["semih"], "spouses": [], "children": ["arda", "arin"]}}, {"id": "berk", "data": {"name": "Berk", "gender": "M"}, "rels": {"parents": ["tansu"], "spouses": [], "children": []}}, {"id": "arda", "data": {"name": "Arda", "gender": "M"}, "rels": {"parents": ["meltem"], "spouses": [], "children": []}}, {"id": "arin", "data": {"name": "Arın", "gender": "F"}, "rels": {"parents": ["meltem"], "spouses": [], "children": []}}];
+  var chart = f3.createChart("#family-chart", data)
+    .setTransitionTime(0)
+    .setCardXSpacing(240)
+    .setCardYSpacing(160)
+    .setShowSiblingsOfMain(true)
+    .setAncestryDepth(4)
+    .setProgenyDepth(3)
+    .setSingleParentEmptyCard(false);
+  chart.setCardHtml()
+    .setStyle("rect")
+    .setCardDim({width: 200, height: 64, text_x: 12, text_y: 24})
+    .setCardDisplay([
+      function (person) { return person.data.name || ""; },
+      function (person) { return person.data.note || ""; }
+    ])
+    .setOnCardClick(function (event, datum) {
+      var href = datum.data.data && datum.data.data.href;
+      if (href) {
+        window.location.href = href;
+        return;
+      }
+      chart.updateMainId(datum.data.id);
+      chart.updateTree({});
+    });
+  chart.updateMainId("hurrem");
+  chart.updateTree({initial: true});
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+<p>Hasan Orhan İnanlı’nın aile arşivi. Yazıların yayım tarihleri olduğu gibi duruyor.</p>
+</footer>
+</div>
+</body>
+</html>
