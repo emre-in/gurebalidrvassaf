@@ -30,8 +30,6 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 1.5rem 1.25rem 4rem;
 }
 
-.wrap-wide { max-width: 90rem; }
-
 .site-header {
   display: flex;
   gap: 1rem;
@@ -70,14 +68,9 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: 1.15;
 }
 
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 1rem;
-}
-
 .site-nav a {
   color: var(--accent);
+  margin-right: 1rem;
   text-decoration: none;
   font-size: 1rem;
 }
@@ -90,20 +83,21 @@ a:hover { text-decoration-thickness: 2px; }
   margin-top: 0;
 }
 
-.lede + .lede { margin-top: 0; }
-
 .year {
-  margin: 2.5rem 0 0;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--line);
+  margin: 2.25rem 0 0.25rem;
   font-size: 0.85rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   font-weight: 600;
 }
 
-.lede + .year { margin-top: 0.25rem; }
+.year a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.year a:hover { color: var(--accent); }
 
 .post-list {
   list-style: none;
@@ -112,16 +106,28 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .post-list li {
-  display: grid;
-  grid-template-columns: 7.25rem minmax(0, 1fr) auto;
-  column-gap: 1.25rem;
-  align-items: baseline;
-  margin: 0 -0.65rem;
-  padding: 0.7rem 0.65rem;
-  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 0.85rem 0;
 }
 
-.post-list li:hover { background: rgba(138, 62, 29, 0.05); }
+.post-list .thumb {
+  flex: none;
+  width: 4.25rem;
+  height: 4.25rem;
+}
+
+.post-list .thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--line);
+}
+
+.post-list .entry { min-width: 0; }
 
 .post-list time,
 .meta time,
@@ -131,35 +137,19 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: 0.95rem;
 }
 
-.post-list time {
-  font-variant-numeric: tabular-nums;
-}
-
-.post-list .post-date {
-  color: inherit;
-  text-decoration: none;
-}
-
-.post-list .post-date:hover,
-.post-list .post-date:hover time { color: var(--accent); }
-
-.post-list .post-link {
+.post-list .entry a {
   color: var(--ink);
   text-decoration: none;
-  font-size: 1.15rem;
+  font-size: 1.28rem;
   line-height: 1.35;
 }
 
-.post-list .post-link:hover { color: var(--accent); }
+.post-list .entry a:hover { color: var(--accent); }
 
-.post-list .comment-count {
-  color: var(--muted);
-  font-size: 0.9rem;
-  text-decoration: none;
-  white-space: nowrap;
+.post-list .entry a.comment-count {
+  color: var(--accent);
+  font-size: 0.95rem;
 }
-
-.post-list .comment-count:hover { color: var(--accent); }
 
 article h1 {
   font-size: 2rem;
@@ -185,21 +175,6 @@ article h1 {
 
 .post-body iframe {
   max-width: 100%;
-  border: 0;
-}
-
-.contact-email {
-  margin: 0 0 0.35rem;
-  font-size: 1.2rem;
-}
-
-.contact-email a { white-space: nowrap; }
-
-.contact-map {
-  display: block;
-  width: 100%;
-  height: 250px;
-  margin-top: 1.5rem;
   border: 0;
 }
 
@@ -253,12 +228,6 @@ article h1 {
   margin: 1.25rem 0 1.5rem;
 }
 
-.comment .comment {
-  margin: 0.85rem 0 0.2rem 0.15rem;
-  padding-left: 1rem;
-  border-left: 2px solid var(--line);
-}
-
 .comment .who {
   margin: 0;
   font-weight: 600;
@@ -287,143 +256,13 @@ article h1 {
   font-size: 0.95rem;
 }
 
-.tree-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  margin: 0 0 0.75rem;
-}
-
-.tree-tools button {
-  font: inherit;
-  font-size: 1rem;
-  color: var(--ink);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  padding: 0.15rem 0.75rem;
-  cursor: pointer;
-}
-
-.tree-tools button:hover { color: var(--accent); }
-
-.tree-level {
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.tree-view {
-  overflow: auto;
-  height: min(70vh, 48rem);
-  border: 1px solid var(--line);
-  background: #fff;
-  cursor: grab;
-  touch-action: none;
-}
-
-.tree-view.is-dragging { cursor: grabbing; }
-
-.tree-stage {
-  position: relative;
-  display: block;
-}
-
-.tree-view img {
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  background: #fff;
-  user-select: none;
-}
-
-.tree-links {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.tree-links a { cursor: pointer; }
-
-.tree-links rect { fill: transparent; }
-
-.tree-links a:hover rect,
-.tree-links a:focus rect {
-  fill: rgba(138, 62, 29, 0.16);
-  stroke: var(--accent);
-  stroke-width: 0.8;
-}
-
-body:has(#family-chart) .wrap {
-  max-width: none;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  padding: 0.7rem 0.8rem 0.5rem;
-}
-
-body:has(#family-chart) .site-header {
-  margin-bottom: 0.6rem;
-  padding-bottom: 0.6rem;
-}
-
-body:has(#family-chart) main,
-body:has(#family-chart) article {
-  min-width: 0;
-}
-
-body:has(#family-chart) article h1 {
-  margin-bottom: 0.35rem;
-}
-
-body:has(#family-chart) .lede {
-  margin-bottom: 0.6rem;
-  font-size: 1.05rem;
-}
-
-body:has(#family-chart) .site-footer {
-  margin-top: 0.5rem;
-  padding-top: 0.4rem;
-}
-
-#family-chart.f3 {
-  --background-color: #fff;
-  --text-color: var(--ink);
-  --female-color: #c4a4a0;
-  --male-color: #8d9aa3;
-  --genderless-color: #d9d0c4;
-  width: 100%;
-  height: calc(100dvh - 13rem);
-  min-height: 22rem;
-  border: 1px solid var(--line);
-  background: #fff;
-  font-family: inherit;
-}
-
-#family-chart.f3 .card_add,
-#family-chart.f3 .card_add_relative,
-#family-chart.f3 .card_edit {
-  display: none;
-}
-
-#family-chart.f3 .link,
-#family-chart.f3 path.link {
-  stroke: var(--ink);
-}
-
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   body { font-size: 1.05rem; }
   .site-title { font-size: 1.4rem; }
   article h1 { font-size: 1.6rem; }
   .pager { flex-direction: column; }
-  .post-list li {
-    grid-template-columns: 1fr auto;
-    row-gap: 0.1rem;
+  .post-list .thumb {
+    width: 3.5rem;
+    height: 3.5rem;
   }
-  .post-list .post-date { grid-column: 1; grid-row: 1; }
-  .post-list .comment-count { grid-column: 2; grid-row: 1; }
-  .post-list .post-link { grid-column: 1 / -1; grid-row: 2; }
-  .tree-view { height: 70vh; }
 }
