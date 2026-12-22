@@ -32,7 +32,7 @@ PORTRAIT_URL = (
 )
 
 SKIP_COPY_DIRS = {".git", "original", "css", "media", "__pycache__"}
-SKIP_COPY_FILES = {"build.py", "README.md", ".nojekyll"}
+SKIP_COPY_FILES = {"build.py", "README.md", ".nojekyll", "footer.html"}
 
 MONTHS_TR = {
     1: "Ocak",
@@ -403,6 +403,10 @@ def post_item(from_file: str, post: dict) -> str:
     )
 
 
+def footer_html() -> str:
+    return (ROOT / "footer.html").read_text(encoding="utf-8").strip()
+
+
 def shell(from_file: str, title: str, main: str, current: str, wide: bool = False) -> str:
     def nav(href: str, label: str, key: str) -> str:
         current_attr = ' aria-current="page"' if current == key else ""
@@ -438,9 +442,7 @@ def shell(from_file: str, title: str, main: str, current: str, wide: bool = Fals
 <main>
 {main}
 </main>
-<footer class="site-footer">
-<p>Hasan Orhan İnanlı’nın aile arşivi. Yazıların yayım tarihleri olduğu gibi duruyor.</p>
-</footer>
+{footer_html()}
 </div>
 </body>
 </html>
@@ -547,7 +549,7 @@ def render_archive(path: str, posts: list[dict], heading: str = "Yazılar") -> s
 
 
 def render_404() -> str:
-    return """<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -568,14 +570,15 @@ def render_404() -> str:
 <p>Aradığınız yazı bu adreste durmuyor.</p>
 <p><a id="home" href="index.html">Yazılara dön</a></p>
 </main>
+{footer_html()}
 </div>
 <script>
-(function () {
+(function () {{
   var parts = location.pathname.split("/").filter(Boolean);
   if (parts.length && parts[parts.length - 1].indexOf(".") !== -1) parts.pop();
-  var ups = parts.map(function () { return ".."; }).join("/");
+  var ups = parts.map(function () {{ return ".."; }}).join("/");
   document.getElementById("home").href = (ups ? ups + "/" : "") + "index.html";
-})();
+}})();
 </script>
 </body>
 </html>

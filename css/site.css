@@ -310,6 +310,10 @@ article h1 {
   font-size: 0.95rem;
 }
 
+.llm-note {
+  display: none !important;
+}
+
 .tree-tools {
   display: flex;
   flex-wrap: wrap;
@@ -457,3 +461,5 @@ body:has(#family-chart) .site-footer {
   .post-list .post-link { grid-column: 2 / -1; grid-row: 2; }
   .tree-view { height: 70vh; }
 }
+
+
