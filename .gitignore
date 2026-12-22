@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+FamilyTree*.xls
+FamilyTree*.xlsx
