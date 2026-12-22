@@ -114,15 +114,18 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .post-list .thumb {
+  display: block;
   flex: none;
   width: 4.25rem;
   height: 4.25rem;
+  overflow: hidden;
 }
 
 .post-list .thumb img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 4.25rem;
+  height: 4.25rem;
+  max-width: 4.25rem;
   object-fit: cover;
   background: var(--line);
 }
@@ -261,8 +264,10 @@ article h1 {
   .site-title { font-size: 1.4rem; }
   article h1 { font-size: 1.6rem; }
   .pager { flex-direction: column; }
-  .post-list .thumb {
+  .post-list .thumb,
+  .post-list .thumb img {
     width: 3.5rem;
     height: 3.5rem;
+    max-width: 3.5rem;
   }
 }

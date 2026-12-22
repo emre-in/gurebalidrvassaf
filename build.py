@@ -317,7 +317,7 @@ def post_list_item(post: dict, href: str, extra: str = "") -> str:
     if src:
         thumb = (
             f'<a class="thumb" href="{escape(href)}">'
-            f'<img src="{escape(src)}" alt="">'
+            f'<img src="{escape(src)}" alt="" width="68" height="68">'
             "</a>"
         )
     return (
